@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /activar.html
 Disallow: /cuenta.html
-Sitemap: https://anthony25334333333333333333.github.io/Sensi-interna-/sitemap.xml
+Sitemap: https://anthony25334333333333333333.github.io/sitemap.xml

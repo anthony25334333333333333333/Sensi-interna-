@@ -25,3 +25,8 @@ Sitio estático de muestra, creado con HTML, CSS y JavaScript. La idea del produ
 ## Abrir la demo
 
 Abre `index.html` en un navegador o sirve los archivos con cualquier servidor web estático. No requiere instalación de paquetes.
+
+
+## Publicación pública
+
+El sitio también se publica desde el repositorio de usuario `anthony25334333333333333333.github.io` en la URL raíz `https://anthony25334333333333333333.github.io/`. El repositorio `Sensi-interna-` se conserva como proyecto fuente; los cambios del sitio deben sincronizarse con ambos repositorios hasta que se decida una estructura única.
