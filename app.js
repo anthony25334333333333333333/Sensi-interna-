@@ -50,7 +50,7 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
     event.preventDefault();
     const kind = form.dataset.formKind;
     const message = kind === 'activation'
-      ? 'Demo: la clave no fue validada ni enviada. La activación VPN aún no está conectada.'
+      ? 'Demo: la clave no fue validada ni enviada. El canje de productos aún no está conectado.'
       : kind === 'register'
         ? 'Demo: no se creó una cuenta. El registro seguro estará disponible cuando exista el backend.'
         : 'Demo: no se inició sesión. No se envió ni guardó la contraseña.';
