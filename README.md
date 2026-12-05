@@ -1,21 +1,22 @@
-# Sensi
+# Sensi — prototipo de VPN para gaming
 
-Primera versión estática de Sensi: una tienda a medida, en español y sin Shopify. Incluye portada, catálogo de muestra, búsqueda, filtros, fichas informativas, menú adaptable y espacios reservados para publicidad.
+Sitio estático de muestra, creado con HTML, CSS y JavaScript propios. Toma como referencia la estructura general de un sitio de activación de servicio, pero usa marca, textos e ilustraciones de Sensi.
 
-## Probar localmente
+## Páginas
 
-Abre `index.html` en un navegador. El sitio no necesita instalar dependencias ni servicios externos para funcionar. La tipografía usa Google Fonts; si no está disponible, se aplican fuentes de respaldo.
+- `index.html`: inicio, propuesta de servicio, entrada animada y espacio reservado para publicidad.
+- `que-es.html`: explicación del concepto y del flujo previsto.
+- `activar.html`: muestra de activación por clave.
+- `cuenta.html`: muestra de inicio de sesión, registro y panel del comprador.
 
-## Estado actual
+## Estado y límites
 
-- El catálogo contiene ejemplos de diseño; no son productos publicados.
-- No hay precios, pagos, cuentas de usuario ni descargas reales.
-- Los bloques de publicidad son marcadores visuales. No contienen código de AdSense ni generan ingresos.
-- Para activar anuncios, el sitio deberá tener contenido propio y ser aprobado por AdSense. Después se agregarán el identificador del editor y los bloques correspondientes, sin incentivar clics o vistas.
-- El repositorio es público: no subas aquí archivos digitales que quieras vender de forma protegida, contraseñas, claves ni datos privados.
+- Sensi aún no tiene servidor VPN, perfiles de conexión, cuentas reales, activación, pagos ni soporte configurados.
+- Los formularios son demostrativos: no envían ni guardan contraseñas, claves o datos de comprador. No introducir credenciales reales.
+- GitHub guarda el código fuente; no ejecuta un servidor VPN. Un servicio real requiere un equipo/servidor siempre activo, dirección pública, reglas de red, protocolo VPN y un mecanismo seguro para asignar y revocar accesos individuales.
+- Los bloques de publicidad son solo marcadores. No hay código de AdSense ni ingresos; cualquier uso futuro depende de aprobación de Google y tráfico válido.
+- El repositorio es público. No guardar aquí contraseñas, claves VPN, archivos de clientes ni secretos.
 
-## Personalizar
+## Abrir la demo
 
-Los ejemplos del catálogo están en `app.js`. Los estilos y espacios publicitarios se encuentran en `styles.css`; la estructura de la página está en `index.html`.
-
-Para vender descargas de forma segura hará falta decidir cómo recibir pagos y guardar/entregar los archivos. Esta versión no activa esos servicios ni procesa dinero.
+Abre `index.html` en un navegador o sirve los archivos con cualquier servidor web estático. No requiere instalación de paquetes.

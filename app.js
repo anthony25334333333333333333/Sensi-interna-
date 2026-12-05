@@ -1,80 +1,67 @@
-const products = [
-  { id: "semana", title: "Plan semanal sin enredos", category: "Organización", type: "Plantilla editable", description: "Un espacio sencillo para ordenar prioridades, pendientes y tiempo de enfoque.", tone: "art-sage", label: "Organiza tu semana", tag: "PLAN DE 7 DÍAS", features: ["Plan semanal", "Lista de prioridades", "Editable"] },
-  { id: "presupuesto", title: "Presupuesto para tu proyecto", category: "Negocio", type: "Hoja de cálculo", description: "Lleva tus costos, ingresos y próximos pasos en un mismo lugar.", tone: "art-peach", label: "Números más claros", tag: "EN ORDEN", features: ["Control de gastos", "Seguimiento mensual", "Editable"] },
-  { id: "curriculum", title: "Currículum claro y directo", category: "Carrera", type: "Documento editable", description: "Una estructura limpia para presentar tu experiencia con confianza.", tone: "art-lavender", label: "Tu experiencia", tag: "A TU MANERA", features: ["Secciones guiadas", "Diseño legible", "Editable"] },
-  { id: "reunion", title: "Reuniones que avanzan", category: "Organización", type: "Guía práctica", description: "Prepara objetivos, acuerdos y tareas para aprovechar cada reunión.", tone: "art-yellow", label: "Reunión útil", tag: "ENFOQUE", features: ["Agenda", "Acuerdos", "Seguimiento"] },
-  { id: "marca", title: "Kit de inicio para tu negocio", category: "Negocio", type: "Guía + plantillas", description: "Ideas para ordenar lo esencial antes de dar el siguiente paso.", tone: "art-blue", label: "Tu negocio", tag: "PRIMEROS PASOS", features: ["Guía inicial", "Lista de tareas", "Editable"] },
-  { id: "metas", title: "Metas pequeñas, avances reales", category: "Carrera", type: "Cuaderno digital", description: "Convierte una meta grande en pasos concretos que puedas sostener.", tone: "art-rose", label: "Un paso hoy", tag: "POCO A POCO", features: ["Plan de acción", "Revisión semanal", "Editable"] }
-];
+document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = String(new Date().getFullYear()); });
 
-const grid = document.querySelector("#product-grid");
-const searchInput = document.querySelector("#search");
-const emptyState = document.querySelector("#empty-state");
-const dialog = document.querySelector("#product-dialog");
-let activeCategory = "Todos";
-
-function artMarkup(product) {
-  return `<div class="product-art ${product.tone}" aria-hidden="true"><div class="mini-sheet"><span>SENSI · RECURSOS</span><strong>${product.label}</strong><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line" style="width:68%"></div><div class="mini-tag">${product.tag}</div></div></div>`;
-}
-
-function renderProducts() {
-  const query = searchInput.value.trim().toLocaleLowerCase("es");
-  const visible = products.filter((product) => {
-    const matchesCategory = activeCategory === "Todos" || product.category === activeCategory;
-    const searchable = `${product.title} ${product.category} ${product.type} ${product.description}`.toLocaleLowerCase("es");
-    return matchesCategory && searchable.includes(query);
+const menuToggle = document.querySelector('#menu-toggle');
+const nav = document.querySelector('#nav');
+if (menuToggle && nav) {
+  menuToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   });
-  grid.innerHTML = visible.map((product) => `
-    <article class="product-card">
-      ${artMarkup(product)}
-      <div class="card-body">
-        <span class="card-category">${product.category}</span>
-        <h3 class="card-title">${product.title}</h3>
-        <p class="card-description">${product.description}</p>
-        <div class="card-footer"><span class="file-type">${product.type}</span><button class="details-button" data-product="${product.id}" aria-label="Ver detalles de ${product.title}">Ver detalles <span aria-hidden="true">→</span></button></div>
-      </div>
-    </article>`).join("");
-  emptyState.hidden = visible.length > 0;
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
 }
 
-function showProduct(id) {
-  const product = products.find((item) => item.id === id);
-  if (!product) return;
-  document.querySelector("#dialog-art").innerHTML = artMarkup(product);
-  document.querySelector("#dialog-category").textContent = product.category;
-  document.querySelector("#dialog-title").textContent = product.title;
-  document.querySelector("#dialog-description").textContent = product.description;
-  document.querySelector("#dialog-meta").innerHTML = product.features.map((feature) => `<span class="meta-pill">${feature}</span>`).join("");
-  dialog.showModal();
+const revealItems = document.querySelectorAll('[data-reveal]');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
-document.querySelectorAll(".filter-chip").forEach((button) => {
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
-    document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("active", chip === button));
-    renderProducts();
+const tabLogin = document.querySelector('#tab-login');
+const tabRegister = document.querySelector('#tab-register');
+const panelLogin = document.querySelector('#panel-login');
+const panelRegister = document.querySelector('#panel-register');
+function selectAccountTab(register) {
+  if (!tabLogin || !tabRegister || !panelLogin || !panelRegister) return;
+  tabLogin.classList.toggle('active', !register);
+  tabRegister.classList.toggle('active', register);
+  tabLogin.setAttribute('aria-selected', String(!register));
+  tabRegister.setAttribute('aria-selected', String(register));
+  panelLogin.hidden = register;
+  panelRegister.hidden = !register;
+}
+if (tabLogin) tabLogin.addEventListener('click', () => selectAccountTab(false));
+if (tabRegister) tabRegister.addEventListener('click', () => selectAccountTab(true));
+
+document.querySelectorAll('[data-demo-form]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const kind = form.dataset.formKind;
+    const message = kind === 'activation'
+      ? 'Demo: la clave no fue validada ni enviada. La activación VPN aún no está conectada.'
+      : kind === 'register'
+        ? 'Demo: no se creó una cuenta. El registro seguro estará disponible cuando exista el backend.'
+        : 'Demo: no se inició sesión. No se envió ni guardó la contraseña.';
+    const status = form.querySelector('.form-status');
+    if (status) status.textContent = message;
+    form.querySelectorAll('input').forEach((input) => { input.value = ''; });
   });
 });
-searchInput.addEventListener("input", renderProducts);
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-product]");
-  if (button) showProduct(button.dataset.product);
-});
-document.querySelector("#dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
-const menuToggle = document.querySelector("#menu-toggle");
-const nav = document.querySelector("#main-nav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-});
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Abrir menú");
+
+document.querySelectorAll('[data-local-info]').forEach((link) => link.addEventListener('click', (event) => {
+  event.preventDefault();
+  const status = link.closest('form')?.querySelector('.form-status');
+  if (status) status.textContent = 'Demo: la recuperación de contraseña aún no está conectada.';
 }));
-document.querySelector("#year").textContent = new Date().getFullYear();
-renderProducts();
