@@ -6,6 +6,8 @@ Sitio estático de muestra, creado con HTML, CSS y JavaScript. La idea del produ
 
 - `index.html`: inicio y descripción de presets/guías de sensibilidad.
 - `que-es.html`: explicación del producto y límites.
+- `guia-sensibilidad.html`: guía pública gratuita para ajustar controles de forma gradual.
+- `sitemap.xml` y `robots.txt`: rastreo de páginas públicas; excluyen canje y cuenta demo.
 - `activar.html`: muestra de canje por clave.
 - `cuenta.html`: muestra de inicio de sesión, registro y portal del comprador.
 
@@ -16,7 +18,7 @@ Sitio estático de muestra, creado con HTML, CSS y JavaScript. La idea del produ
 - La tienda, los pagos, la emisión y validación de claves, las cuentas reales y la entrega de contenido no están implementados.
 - Los formularios son demostrativos: no envían ni guardan contraseñas, claves o datos de comprador. No introducir credenciales reales.
 - GitHub guarda el código fuente; no procesa pagos ni proporciona un backend de autenticación o claves.
-- Los bloques de publicidad son solo marcadores. No hay código de AdSense ni ingresos; cualquier uso futuro depende de aprobación de Google y tráfico válido.
+- El bloque de publicidad es solo un marcador. No hay código de AdSense ni ingresos; la monetización requiere una cuenta aprobada, contenido público original y cumplimiento de políticas de Google.
 - El repositorio es público. No guardar aquí contraseñas, claves privadas, datos de clientes ni secretos.
 
 ## Abrir la demo
