@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Sensi reúne recursos digitales prácticos para organizar mejor tu trabajo y tus proyectos.">
+  <title>Sensi — recursos que hacen más fácil tu trabajo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Sensi, inicio">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>sensi<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#sobre-sensi">Sobre Sensi</a>
+      <a href="#publicidad">Publicidad</a>
+    </nav>
+    <a class="header-cta" href="#recursos">Explorar recursos <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Herramientas para el día a día</span>
+        <h1>Menos vueltas.<br><em>Más trabajo hecho.</em></h1>
+        <p class="hero-lead">Archivos prácticos para organizar tus ideas, tus proyectos y todo eso que quieres sacar adelante.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#recursos">Encuentra tu próximo recurso <span aria-hidden="true">↓</span></a>
+          <span class="hero-note">Hechos para usar, adaptar y volver a usar.</span>
+        </div>
+        <div class="hero-trust"><span class="trust-icon">✳</span><span>Recursos digitales<br><b>pensados para personas reales</b></span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de recursos de trabajo">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+        <div class="paper paper-back"><span class="paper-lines"></span></div>
+        <div class="paper paper-main">
+          <div class="paper-top"><span class="paper-label">TU SEMANA</span><span class="paper-menu">•••</span></div>
+          <div class="paper-heading">Un plan<br>que sí funciona.</div>
+          <div class="paper-task"><span class="task-check">✓</span><span>Prioridades claras</span></div>
+          <div class="paper-task"><span class="task-check">✓</span><span>Tiempo para lo importante</span></div>
+          <div class="paper-task muted"><span class="task-check"></span><span>Menos pendientes sueltos</span></div>
+          <div class="paper-progress"><span></span></div>
+          <div class="paper-footer"><span>UNA COSA A LA VEZ</span><span>01 / 04</span></div>
+        </div>
+        <div class="art-sticker"><span>pequeñas<br>ideas, gran<br><b>avance</b></span><span class="sticker-star">✳</span></div>
+        <div class="art-caption">PLANTILLAS · GUÍAS · RECURSOS</div>
+      </div>
+    </section>
+
+    <section class="ad-wrap" id="publicidad" aria-label="Espacio reservado para publicidad">
+      <div class="ad-slot"><span class="ad-kicker">PUBLICIDAD</span><span class="ad-copy">Espacio reservado para anuncios de Google, sujeto a aprobación de AdSense.</span><span class="ad-mark" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="resource-section" id="recursos">
+      <div class="section-heading">
+        <div><span class="eyebrow">LA CAJA DE HERRAMIENTAS</span><h2>Un buen recurso<br>te cambia el ritmo.</h2></div>
+        <p>Ideas claras y archivos editables para que empieces más rápido y avances a tu manera.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="category-list" role="group" aria-label="Filtrar recursos por categoría">
+          <button class="filter-chip active" data-category="Todos">Todos</button>
+          <button class="filter-chip" data-category="Organización">Organización</button>
+          <button class="filter-chip" data-category="Negocio">Negocio</button>
+          <button class="filter-chip" data-category="Carrera">Carrera</button>
+        </div>
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Buscar recursos</span><input id="search" type="search" placeholder="Buscar un recurso…"></label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>No encontramos recursos con esa búsqueda. Prueba otra palabra o categoría.</div>
+      <div class="catalog-footnote"><span class="footnote-dot"></span> Catálogo de muestra: productos, archivos y precios se agregarán cuando estén listos.</div>
+    </section>
+
+    <section class="about-section" id="sobre-sensi">
+      <div class="about-mark" aria-hidden="true">s<span>.</span></div>
+      <div class="about-copy"><span class="eyebrow">UN POCO DE SENSI</span><h2>Lo útil también<br>puede sentirse ligero.</h2><p>Sensi nace para compartir archivos que ayudan de verdad: recursos fáciles de entender, editar y llevar a tu propio ritmo. Sin fórmulas mágicas. Solo buenas herramientas para hacer mejor tu trabajo.</p><a href="#recursos" class="text-link">Ver los recursos <span aria-hidden="true">→</span></a></div>
+      <div class="about-note"><span class="note-star">✳</span><p>Hecho con intención.<br><b>Listo para hacer tuyo.</b></p><span class="note-rule"></span><span class="note-small">SENSI · RECURSOS DIGITALES</span></div>
+    </section>
+
+    <section class="ad-wrap ad-wrap-bottom" aria-label="Espacio reservado para publicidad">
+      <div class="ad-slot"><span class="ad-kicker">PUBLICIDAD</span><span class="ad-copy">El espacio publicitario no condiciona el acceso a los recursos.</span><span class="ad-mark" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="newsletter" aria-label="Novedades de Sensi">
+      <div class="newsletter-icon">✳</div>
+      <div><span class="eyebrow">PRÓXIMAMENTE</span><h2>Ideas nuevas, cuando estén listas.</h2><p>Estamos preparando recursos para el trabajo de todos los días.</p></div>
+      <a class="button button-light" href="#recursos">Explorar Sensi <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">s</span><span>sensi<span class="brand-dot">.</span></span></a>
+    <span class="footer-copy">Recursos digitales para hacer tu trabajo más fácil.</span>
+    <div class="footer-links"><a href="#sobre-sensi">Sobre Sensi</a><a href="#publicidad">Publicidad</a><a href="mailto:hola@sensi.example">Contacto</a></div>
+    <span class="copyright">© <span id="year"></span> Sensi</span>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" aria-label="Cerrar">×</button>
+    <div class="dialog-art" id="dialog-art"></div>
+    <div class="dialog-content"><span class="eyebrow" id="dialog-category"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-meta" id="dialog-meta"></div><div class="demo-notice">Este recurso es una muestra de diseño. Todavía no hay archivo de descarga ni compra activa.</div><button class="button button-dark dialog-cta" id="dialog-cta" disabled>Próximamente</button></div>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
