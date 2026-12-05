@@ -7,6 +7,7 @@ Sitio estático de muestra, creado con HTML, CSS y JavaScript. La idea del produ
 - `index.html`: inicio y descripción de presets/guías de sensibilidad.
 - `que-es.html`: explicación del producto y límites.
 - `guia-sensibilidad.html`: guía pública gratuita para ajustar controles de forma gradual.
+- `privacidad.html`, `terminos.html` y `contacto.html`: páginas públicas de transparencia y soporte.
 - `sitemap.xml` y `robots.txt`: rastreo de páginas públicas; excluyen canje y cuenta demo.
 - `activar.html`: muestra de canje por clave.
 - `cuenta.html`: muestra de inicio de sesión, registro y portal del comprador.
