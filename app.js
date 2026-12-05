@@ -1,3 +1,4 @@
+document.documentElement.classList.add('has-js');
 document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = String(new Date().getFullYear()); });
 
 const menuToggle = document.querySelector('#menu-toggle');
