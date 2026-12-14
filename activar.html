@@ -1,5 +1,66 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090b16"><meta name="robots" content="noindex,follow"><meta name="description" content="Pantalla de muestra para canjear una clave Sensi."><title>Canjear clave — Sensi</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"></head>
-<body><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><header class="topbar"><a class="brand" href="index.html"><span class="brand-symbol">S</span><span>SENSI<span class="brand-period">.</span></span></a><button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Abrir menú"><i></i><i></i></button><nav class="nav" id="nav"><a href="index.html">Inicio</a><a href="que-es.html">Qué ofrece</a><a href="activar.html" aria-current="page">Canjear clave</a></nav><a class="nav-login" href="cuenta.html"><span class="status-dot"></span> Mi cuenta</a></header>
-<main class="auth-page"><a class="back-link" href="index.html">← Volver al inicio</a><section class="auth-card" data-reveal><div class="auth-emblem">⌁</div><span class="kicker">CANJE DE MUESTRA</span><h1>Tu guía empieza aquí.</h1><p class="auth-intro">En la tienda final, aquí se canjeará la clave individual incluida con un preset o una guía de sensibilidad.</p><form class="demo-form" data-demo-form data-form-kind="activation"><label for="activation-key">Clave de producto</label><input id="activation-key" type="text" placeholder="SENSI-XXXX-XXXX" autocomplete="off" required><button class="button button-primary full-button" type="submit">Continuar <span>→</span></button><p class="form-status" aria-live="polite"></p></form><div class="security-note"><span>ⓘ</span><p><b>Solo demostración.</b> No introduzcas claves compradas o privadas. Esta pantalla no valida ni envía datos a ningún servidor.</p></div><div class="auth-switch">¿Ya tienes cuenta? <a href="cuenta.html">Inicia sesión</a></div></section><div class="auth-side-note"><span class="side-star">✳</span><p>Una clave por comprador.<br><b>Entrega segura pendiente.</b></p></div></main>
-<footer class="footer"><a class="brand" href="index.html"><span class="brand-symbol">S</span><span>SENSI<span class="brand-period">.</span></span></a><span class="footer-tagline">El canje real aún no está habilitado</span><div class="footer-links"><a href="que-es.html">Qué ofrece</a><a href="cuenta.html">Mi cuenta demo</a></div><span class="footer-copy">© <span data-year></span> Sensi</span></footer><script src="app.js" defer></script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Introduce tu clave Sensi cuando la validación segura esté disponible.">
+  <title>Activar clave | Sensi</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050505;color:#f5f5f5;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#050505}
+    .key-header{height:82px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222}
+    .key-brand{display:inline-flex;align-items:center;gap:12px;color:#f5f5f5;text-decoration:none;font-size:23px;font-weight:750;letter-spacing:.12em}
+    .key-mark{width:42px;height:42px;border-radius:13px;background:#c9ff5b;color:#111;display:grid;place-items:center;font-size:22px;letter-spacing:0}
+    .key-brand .dot{color:#c9ff5b}
+    .reset-button{width:44px;height:44px;border:1px solid #3a3a3a;border-radius:12px;background:#101010;color:#ededed;display:grid;place-items:center;cursor:pointer}
+    .reset-button:focus-visible,.key-input:focus-visible{outline:2px solid #c9ff5b;outline-offset:3px}
+    .reset-button svg{width:20px;height:20px}
+    .key-main{width:min(100%,760px);margin:26px auto 0;padding:0 24px}
+    .key-form{display:grid;gap:16px}
+    .key-input{width:100%;height:76px;border:1px solid #303030;border-radius:18px;background:#050505;padding:0 28px;color:#fff;font-family:inherit;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:.16em;text-transform:uppercase}
+    .key-input::placeholder{color:#777;opacity:1}
+    .key-status{min-height:25px;margin:0;color:#c2c2c2;font-size:16px;line-height:1.55}
+    .key-submit{height:76px;border:0;border-radius:18px;background:#777;color:#101010;font-size:18px;font-weight:750;cursor:not-allowed;opacity:.9}
+    .key-submit:disabled{cursor:not-allowed}
+    .key-note{margin:24px 0 0;color:#8f8f8f;font-size:13px;line-height:1.7}
+    .key-footer{margin:42px 24px 0;color:#646464;font-size:12px}
+    .key-footer a{color:#aaa;text-decoration:none}
+    @media(max-width:600px){.key-header{height:74px;padding:0 20px}.key-main{margin-top:28px;padding:0 20px}.key-input{height:72px;padding:0 20px;font-size:17px}.key-submit{height:72px}.key-status{font-size:15px}}
+  </style>
+</head>
+<body>
+  <header class="key-header">
+    <a class="key-brand" href="index.html" aria-label="Sensi, inicio"><span class="key-mark">S</span><span>SENSI<span class="dot">.</span></span></a>
+    <button class="reset-button" id="reset-key" type="button" aria-label="Borrar clave" title="Borrar clave">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+  <main class="key-main">
+    <form class="key-form" id="key-form" autocomplete="off">
+      <label for="sensi-key" class="sr-only">Introduce tu clave Sensi</label>
+      <input class="key-input" id="sensi-key" name="key" type="text" placeholder="SENSI-XXXX-XXXX" autocapitalize="characters" spellcheck="false" aria-describedby="key-status" autocomplete="off">
+      <p class="key-status" id="key-status" role="status" aria-live="polite">La validación segura aún no está activa. Tu clave no se ha enviado.</p>
+      <button class="key-submit" type="submit" disabled>Introduce tu key</button>
+    </form>
+    <p class="key-note">Esta pantalla no guarda ni envía lo que escribas. El canje se habilitará cuando Sensi conecte el validador al servidor y pueda comprobar claves reales.</p>
+  </main>
+  <footer class="key-footer"><a href="index.html">Volver a Sensi</a> · <a href="productos.html">Producto</a> · <a href="mailto:oglalocura@gmail.com">Soporte</a></footer>
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <script>
+    const keyInput = document.getElementById('sensi-key');
+    document.getElementById('reset-key').addEventListener('click', () => {
+      keyInput.value = '';
+      keyInput.focus();
+      document.getElementById('key-status').textContent = 'La validación segura aún no está activa. Tu clave no se ha enviado.';
+    });
+    document.getElementById('key-form').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('key-status').textContent = 'El servidor de validación todavía no está conectado. No se envió la clave.';
+    });
+  </script>
+</body>
+</html>
